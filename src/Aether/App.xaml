@@ -1,0 +1,342 @@
+<Application x:Class="Aether.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:desktop="clr-namespace:Aether.Desktop"
+             xmlns:sys="clr-namespace:System;assembly=mscorlib"
+             ShutdownMode="OnMainWindowClose">
+  <Application.Resources>
+    <desktop:ZeroToVisibleConverter x:Key="ZeroToVisibleConverter"/>
+
+    <!-- Base palette (overridden by Theme Engine) -->
+    <Color x:Key="AccentColor">#E08A2A</Color>
+    <SolidColorBrush x:Key="Accent" Color="{DynamicResource AccentColor}"/>
+    <SolidColorBrush x:Key="AccentHover" Color="#F0A040"/>
+    <SolidColorBrush x:Key="AccentSoft" Color="#33E08A2A"/>
+
+    <SolidColorBrush x:Key="WindowBg" Color="#0E1012"/>
+    <SolidColorBrush x:Key="PanelBg" Color="#16181C"/>
+    <SolidColorBrush x:Key="PanelBgElevated" Color="#1E2228"/>
+    <SolidColorBrush x:Key="TextMain" Color="#F0F2F4"/>
+    <SolidColorBrush x:Key="TextMuted" Color="#9AA4B0"/>
+    <SolidColorBrush x:Key="TextDim" Color="#6A7480"/>
+    <SolidColorBrush x:Key="BorderSubtle" Color="#2E343C"/>
+    <SolidColorBrush x:Key="ProgressTrack" Color="#242830"/>
+    <SolidColorBrush x:Key="Success" Color="#6BCB8A"/>
+    <SolidColorBrush x:Key="Danger" Color="#E57373"/>
+
+    <!-- Theme-pack visual defaults; ThemeService replaces these from validated data-only packs. -->
+    <FontFamily x:Key="ThemeBodyFontFamily">Segoe UI</FontFamily>
+    <FontFamily x:Key="ThemeHeadingFontFamily">Segoe UI</FontFamily>
+    <CornerRadius x:Key="PanelCornerRadius">12</CornerRadius>
+    <CornerRadius x:Key="CardCornerRadius">8</CornerRadius>
+    <CornerRadius x:Key="ButtonCornerRadius">8</CornerRadius>
+    <CornerRadius x:Key="PosterCornerRadius">7</CornerRadius>
+    <CornerRadius x:Key="ThemeControlCornerRadius">7</CornerRadius>
+    <Thickness x:Key="PanelPadding">12</Thickness>
+    <Thickness x:Key="CardPadding">12,10</Thickness>
+    <Thickness x:Key="ButtonPadding">14,9</Thickness>
+    <Thickness x:Key="ThemePanelBorderThickness">1</Thickness>
+    <SolidColorBrush x:Key="ThemePanelBorderBrush" Color="#2E343C"/>
+    <SolidColorBrush x:Key="ThemePanelSurfaceBrush" Color="#16181C"/>
+    <SolidColorBrush x:Key="ThemeCardSurfaceBrush" Color="#1E2228"/>
+    <SolidColorBrush x:Key="ThemeHeaderSurfaceBrush" Color="#0E1012"/>
+    <LinearGradientBrush x:Key="ThemeBackdropBrush" StartPoint="0,0" EndPoint="1,1">
+      <GradientStop Color="#111820" Offset="0"/>
+      <GradientStop Color="#0E1012" Offset="1"/>
+    </LinearGradientBrush>
+    <RadialGradientBrush x:Key="ThemeAmbientGlowBrush" Center="0.5,0.5" GradientOrigin="0.5,0.5" RadiusX="0.5" RadiusY="0.5">
+      <GradientStop Color="#22D8A84E" Offset="0"/>
+      <GradientStop Color="#00D8A84E" Offset="1"/>
+    </RadialGradientBrush>
+    <SolidColorBrush x:Key="ThemeAmbientLineBrush" Color="#55D8A84E"/>
+    <SolidColorBrush x:Key="ThemeSegmentSurfaceBrush" Color="#202832"/>
+    <SolidColorBrush x:Key="ThemeSegmentSelectedBrush" Color="#3A4B5B"/>
+    <SolidColorBrush x:Key="ThemeSegmentHoverBrush" Color="#2C3B49"/>
+    <SolidColorBrush x:Key="ThemeSegmentTextBrush" Color="#AEBBC7"/>
+    <SolidColorBrush x:Key="ThemeSegmentSelectedTextBrush" Color="#F5F8FB"/>
+    <SolidColorBrush x:Key="ThemeComboSurfaceBrush" Color="#202832"/>
+    <SolidColorBrush x:Key="ThemeComboPopupBrush" Color="#171D24"/>
+    <SolidColorBrush x:Key="ThemeComboItemHoverBrush" Color="#344453"/>
+    <SolidColorBrush x:Key="ThemeSliderTrackBrush" Color="#36414C"/>
+    <SolidColorBrush x:Key="ThemeSliderFillBrush" Color="#D8A84E"/>
+    <SolidColorBrush x:Key="ThemeSliderThumbBrush" Color="#F5F7FA"/>
+    <SolidColorBrush x:Key="ThemeSliderThumbBorderBrush" Color="#D8A84E"/>
+    <SolidColorBrush x:Key="ThemeEmblemBrush" Color="#183A5668"/>
+    <SolidColorBrush x:Key="ThemeHeaderPlateBrush" Color="#35D8A84E"/>
+    <SolidColorBrush x:Key="ThemePanelCaptionBrush" Color="#B8D8A84E"/>
+
+    <!-- Per-theme game-library identity. ThemeService replaces these at runtime. -->
+    <SolidColorBrush x:Key="ThemeGameTitleBrush" Color="#F1F7FB"/>
+    <SolidColorBrush x:Key="ThemeGameTitlePlateBrush" Color="#242A3440"/>
+    <SolidColorBrush x:Key="ThemeGameTitleBorderBrush" Color="#806FAFC8"/>
+    <SolidColorBrush x:Key="ThemeGameTitleSigilBrush" Color="#D8A84E"/>
+    <SolidColorBrush x:Key="ThemeGameKickerBrush" Color="#91B8CC"/>
+    <SolidColorBrush x:Key="ThemeGameCardBrush" Color="#19252F"/>
+    <SolidColorBrush x:Key="ThemeGameCardHoverBrush" Color="#263A49"/>
+    <SolidColorBrush x:Key="ThemeGameCardSelectedBrush" Color="#2C414F"/>
+    <SolidColorBrush x:Key="ThemeGameCardBorderBrush" Color="#3A5668"/>
+    <SolidColorBrush x:Key="ThemeGameCardHoverBorderBrush" Color="#D8A84E"/>
+    <SolidColorBrush x:Key="ThemeGameRailBrush" Color="#D8A84E"/>
+    <SolidColorBrush x:Key="ThemeGamePosterBrush" Color="#17232C"/>
+    <SolidColorBrush x:Key="ThemeGamePosterFrameBrush" Color="#67869A"/>
+    <SolidColorBrush x:Key="ThemeGamePosterRailBrush" Color="#D8A84E"/>
+    <SolidColorBrush x:Key="ThemeGameMetaBrush" Color="#A6B7C3"/>
+    <SolidColorBrush x:Key="ThemeGameSourceBrush" Color="#D8A84E"/>
+    <SolidColorBrush x:Key="ThemeGameMetaPillBrush" Color="#222F39"/>
+    <DropShadowEffect x:Key="ThemeGameTitleGlow" BlurRadius="5" ShadowDepth="0" Opacity="0.16" Color="#D8A84E"/>
+    <sys:String x:Key="ThemeGameTitleSigilText">⌖</sys:String>
+    <sys:String x:Key="ThemeGameKickerText">TACTICAL OPS // GAME RECORD</sys:String>
+    <sys:String x:Key="ThemeGamePosterFallbackText">⌖</sys:String>
+    <sys:String x:Key="ThemeSigilText">⌖</sys:String>
+    <sys:String x:Key="ThemeMottoText">TACTICAL COMMAND · OPERATION READY</sys:String>
+    <sys:String x:Key="ThemeLaunchButtonText">В БОЙ</sys:String>
+    <sys:String x:Key="ThemeMotionStyle">tactical</sys:String>
+    <sys:String x:Key="ThemeSurfaceStyle">tactical</sys:String>
+    <DropShadowEffect x:Key="ThemePanelShadow" BlurRadius="7" ShadowDepth="0" Opacity="0.06" Color="#000000"/>
+    <sys:Double x:Key="ThemeHeaderAccentWidth">5</sys:Double>
+    <sys:Double x:Key="ThemeHeaderAccentHeight">22</sys:Double>
+
+    <!-- Shared button styles -->
+    <Style x:Key="GhostButton" TargetType="Button">
+      <Setter Property="Foreground" Value="{DynamicResource TextMain}"/>
+      <Setter Property="Background" Value="{DynamicResource PanelBgElevated}"/>
+      <Setter Property="BorderBrush" Value="{DynamicResource BorderSubtle}"/>
+      <Setter Property="BorderThickness" Value="{DynamicResource ThemePanelBorderThickness}"/>
+      <Setter Property="Padding" Value="{DynamicResource ButtonPadding}"/>
+      <Setter Property="FontWeight" Value="SemiBold"/>
+      <Setter Property="FontFamily" Value="{DynamicResource ThemeBodyFontFamily}"/>
+      <Setter Property="FontSize" Value="13"/>
+      <Setter Property="MinHeight" Value="34"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="Button">
+            <Border x:Name="Bd"
+                    Background="{TemplateBinding Background}"
+                    BorderBrush="{TemplateBinding BorderBrush}"
+                    BorderThickness="{TemplateBinding BorderThickness}"
+                    CornerRadius="{DynamicResource ButtonCornerRadius}"
+                    Padding="{TemplateBinding Padding}"
+                    RenderTransformOrigin="0.5,0.5">
+              <Border.RenderTransform>
+                <ScaleTransform ScaleX="1" ScaleY="1"/>
+              </Border.RenderTransform>
+              <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" RecognizesAccessKey="True"/>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True">
+                <Setter TargetName="Bd" Property="Background" Value="{DynamicResource AccentSoft}"/>
+                <Setter TargetName="Bd" Property="BorderBrush" Value="{DynamicResource Accent}"/>
+                <Setter TargetName="Bd" Property="Effect" Value="{DynamicResource ThemePanelShadow}"/>
+                <Setter TargetName="Bd" Property="RenderTransform">
+                  <Setter.Value><ScaleTransform ScaleX="1.018" ScaleY="1.018"/></Setter.Value>
+                </Setter>
+              </Trigger>
+              <Trigger Property="IsKeyboardFocused" Value="True">
+                <Setter TargetName="Bd" Property="BorderBrush" Value="{DynamicResource AccentHover}"/>
+                <Setter TargetName="Bd" Property="BorderThickness" Value="2"/>
+                <Setter TargetName="Bd" Property="Effect" Value="{DynamicResource ThemePanelShadow}"/>
+              </Trigger>
+              <Trigger Property="IsPressed" Value="True">
+                <Setter TargetName="Bd" Property="Opacity" Value="0.82"/>
+                <Setter TargetName="Bd" Property="RenderTransform">
+                  <Setter.Value><ScaleTransform ScaleX="0.985" ScaleY="0.985"/></Setter.Value>
+                </Setter>
+              </Trigger>
+              <Trigger Property="IsEnabled" Value="False">
+                <Setter TargetName="Bd" Property="Opacity" Value="0.4"/>
+              </Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+
+    <Style x:Key="AccentButton" TargetType="Button" BasedOn="{StaticResource GhostButton}">
+      <Setter Property="Background" Value="{DynamicResource Accent}"/>
+      <Setter Property="Foreground" Value="#111318"/>
+      <Setter Property="BorderThickness" Value="0"/>
+    </Style>
+
+    <Style x:Key="IconButton" TargetType="Button" BasedOn="{StaticResource GhostButton}">
+      <Setter Property="Width" Value="40"/>
+      <Setter Property="Height" Value="40"/>
+      <Setter Property="Padding" Value="0"/>
+      <Setter Property="FontSize" Value="16"/>
+    </Style>
+
+    <!-- Dark, theme-aware segmented navigation. No native white tab surfaces. -->
+    <Style x:Key="SegmentButton" TargetType="Button" BasedOn="{StaticResource GhostButton}">
+      <Setter Property="Background" Value="{DynamicResource ThemeSegmentSurfaceBrush}"/>
+      <Setter Property="Foreground" Value="{DynamicResource ThemeSegmentTextBrush}"/>
+      <Setter Property="BorderBrush" Value="{DynamicResource ThemePanelBorderBrush}"/>
+      <Setter Property="Padding" Value="11,7"/>
+      <Setter Property="MinHeight" Value="32"/>
+      <Setter Property="HorizontalContentAlignment" Value="Center"/>
+      <Style.Triggers>
+        <Trigger Property="IsMouseOver" Value="True">
+          <Setter Property="Background" Value="{DynamicResource ThemeSegmentHoverBrush}"/>
+          <Setter Property="Foreground" Value="{DynamicResource ThemeSegmentSelectedTextBrush}"/>
+        </Trigger>
+      </Style.Triggers>
+    </Style>
+
+    <!-- Uniformly dark ComboBoxes for library filters, media history and auxiliary windows. -->
+    <Style TargetType="ComboBox">
+      <Setter Property="Foreground" Value="{DynamicResource TextMain}"/>
+      <Setter Property="Background" Value="{DynamicResource ThemeComboSurfaceBrush}"/>
+      <Setter Property="BorderBrush" Value="{DynamicResource ThemePanelBorderBrush}"/>
+      <Setter Property="BorderThickness" Value="1"/>
+      <Setter Property="Padding" Value="8,4"/>
+      <Setter Property="FontFamily" Value="{DynamicResource ThemeBodyFontFamily}"/>
+      <Setter Property="FontSize" Value="12"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="ComboBox">
+            <Grid>
+              <Border x:Name="ComboBorder" Background="{TemplateBinding Background}"
+                      BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}"
+                      CornerRadius="{DynamicResource ThemeControlCornerRadius}"/>
+              <Grid>
+                <ContentPresenter x:Name="ContentSite" Margin="{TemplateBinding Padding}" VerticalAlignment="Center"
+                                  HorizontalAlignment="Left" IsHitTestVisible="False"
+                                  Content="{TemplateBinding SelectionBoxItem}"
+                                  ContentTemplate="{TemplateBinding SelectionBoxItemTemplate}"
+                                  ContentStringFormat="{TemplateBinding SelectionBoxItemStringFormat}"/>
+                <ToggleButton Grid.Column="1" HorizontalAlignment="Right" Width="28" Focusable="False"
+                              Background="Transparent" BorderThickness="0" ClickMode="Press"
+                              IsChecked="{Binding IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}">
+                  <ToggleButton.Template>
+                    <ControlTemplate TargetType="ToggleButton">
+                      <Border Background="Transparent">
+                        <Path Data="M 0 0 L 4 4 L 8 0" Stroke="{DynamicResource TextMuted}"
+                              StrokeThickness="1.7" StrokeStartLineCap="Round" StrokeEndLineCap="Round"
+                              HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                      </Border>
+                    </ControlTemplate>
+                  </ToggleButton.Template>
+                </ToggleButton>
+              </Grid>
+              <Popup x:Name="PART_Popup" Placement="Bottom" AllowsTransparency="True" Focusable="False"
+                     IsOpen="{TemplateBinding IsDropDownOpen}" PopupAnimation="Fade"
+                     PlacementTarget="{Binding RelativeSource={RelativeSource TemplatedParent}}">
+                <Border MinWidth="{Binding ActualWidth, RelativeSource={RelativeSource TemplatedParent}}"
+                        Background="{DynamicResource ThemeComboPopupBrush}"
+                        BorderBrush="{DynamicResource ThemePanelBorderBrush}" BorderThickness="1"
+                        CornerRadius="{DynamicResource ThemeControlCornerRadius}" Padding="3">
+                  <ScrollViewer MaxHeight="320" CanContentScroll="True" VerticalScrollBarVisibility="Auto">
+                    <ItemsPresenter KeyboardNavigation.DirectionalNavigation="Contained"/>
+                  </ScrollViewer>
+                </Border>
+              </Popup>
+            </Grid>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True">
+                <Setter TargetName="ComboBorder" Property="BorderBrush" Value="{DynamicResource Accent}"/>
+              </Trigger>
+              <Trigger Property="IsKeyboardFocusWithin" Value="True">
+                <Setter TargetName="ComboBorder" Property="BorderBrush" Value="{DynamicResource AccentHover}"/>
+                <Setter TargetName="ComboBorder" Property="BorderThickness" Value="2"/>
+              </Trigger>
+              <Trigger Property="IsEnabled" Value="False">
+                <Setter TargetName="ComboBorder" Property="Opacity" Value="0.45"/>
+              </Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+
+    <Style TargetType="ComboBoxItem">
+      <Setter Property="Foreground" Value="{DynamicResource TextMain}"/>
+      <Setter Property="Background" Value="Transparent"/>
+      <Setter Property="Padding" Value="9,7"/>
+      <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="ComboBoxItem">
+            <Border x:Name="ItemBorder" Background="{TemplateBinding Background}"
+                    CornerRadius="{DynamicResource ThemeControlCornerRadius}" Padding="{TemplateBinding Padding}">
+              <ContentPresenter/>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsHighlighted" Value="True">
+                <Setter TargetName="ItemBorder" Property="Background" Value="{DynamicResource ThemeComboItemHoverBrush}"/>
+                <Setter Property="Foreground" Value="{DynamicResource ThemeSegmentSelectedTextBrush}"/>
+              </Trigger>
+              <Trigger Property="IsSelected" Value="True">
+                <Setter TargetName="ItemBorder" Property="Background" Value="{DynamicResource ThemeSegmentSelectedBrush}"/>
+                <Setter Property="Foreground" Value="{DynamicResource ThemeSegmentSelectedTextBrush}"/>
+              </Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+
+    <!-- Shared accent slider: themed track, high-contrast thumb and visible focus state. -->
+    <Style TargetType="Slider">
+      <Setter Property="Foreground" Value="{DynamicResource ThemeSliderFillBrush}"/>
+      <Setter Property="Background" Value="{DynamicResource ThemeSliderTrackBrush}"/>
+      <Setter Property="IsMoveToPointEnabled" Value="True"/>
+      <Setter Property="MinHeight" Value="24"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="Slider">
+            <Grid x:Name="SliderRoot" SnapsToDevicePixels="True" Height="24">
+              <Track x:Name="PART_Track" VerticalAlignment="Center" Height="18"
+                     Minimum="{TemplateBinding Minimum}" Maximum="{TemplateBinding Maximum}"
+                     Value="{TemplateBinding Value}" IsDirectionReversed="{TemplateBinding IsDirectionReversed}">
+                <Track.DecreaseRepeatButton>
+                  <RepeatButton Command="Slider.DecreaseLarge" Focusable="False" IsTabStop="False">
+                    <RepeatButton.Template>
+                      <ControlTemplate TargetType="RepeatButton">
+                        <Border Height="4" VerticalAlignment="Center" Background="{DynamicResource ThemeSliderFillBrush}" CornerRadius="2"/>
+                      </ControlTemplate>
+                    </RepeatButton.Template>
+                  </RepeatButton>
+                </Track.DecreaseRepeatButton>
+                <Track.Thumb>
+                  <Thumb x:Name="SliderThumb" Width="15" Height="15" Focusable="False">
+                    <Thumb.Template>
+                      <ControlTemplate TargetType="Thumb">
+                        <Border x:Name="ThumbBorder" Background="{DynamicResource ThemeSliderThumbBrush}"
+                                BorderBrush="{DynamicResource ThemeSliderThumbBorderBrush}" BorderThickness="2"
+                                CornerRadius="8" SnapsToDevicePixels="True">
+                        </Border>
+                        <ControlTemplate.Triggers>
+                          <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="ThumbBorder" Property="Background" Value="{DynamicResource AccentHover}"/>
+                            <Setter TargetName="ThumbBorder" Property="BorderBrush" Value="{DynamicResource ThemeSliderThumbBrush}"/>
+                          </Trigger>
+                          <Trigger Property="IsDragging" Value="True">
+                            <Setter TargetName="ThumbBorder" Property="Background" Value="{DynamicResource Accent}"/>
+                            <Setter TargetName="ThumbBorder" Property="BorderThickness" Value="3"/>
+                          </Trigger>
+                        </ControlTemplate.Triggers>
+                      </ControlTemplate>
+                    </Thumb.Template>
+                  </Thumb>
+                </Track.Thumb>
+                <Track.IncreaseRepeatButton>
+                  <RepeatButton Command="Slider.IncreaseLarge" Focusable="False" IsTabStop="False">
+                    <RepeatButton.Template>
+                      <ControlTemplate TargetType="RepeatButton">
+                        <Border Height="4" VerticalAlignment="Center" Background="{DynamicResource ThemeSliderTrackBrush}" CornerRadius="2"/>
+                      </ControlTemplate>
+                    </RepeatButton.Template>
+                  </RepeatButton>
+                </Track.IncreaseRepeatButton>
+              </Track>
+            </Grid>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsEnabled" Value="False">
+                <Setter TargetName="SliderRoot" Property="Opacity" Value="0.45"/>
+              </Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+  </Application.Resources>
+</Application>

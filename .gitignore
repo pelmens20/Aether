@@ -1,0 +1,66 @@
+## .NET
+bin/
+obj/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+[Aa][Rr][Mm]/
+[Aa][Rr][Mm]64/
+bld/
+[Bb]in/
+[Oo]bj/
+[Ll]og/
+[Ll]ogs/
+
+## Visual Studio
+.vs/
+*.rsuser
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+## Rider
+.idea/
+
+## NuGet
+*.nupkg
+**/[Pp]ackages/*
+!**/[Pp]ackages/build/
+*.nuget.props
+*.nuget.targets
+
+## Aether specific
+*.log
+Aether_*.log
+%LOCALAPPDATA%/Aether/
+*.tmp
+*.bak
+*.swp
+*~
+
+## Build artifacts that should not be committed
+src/Aether/bin/
+src/Aether/obj/
+tests/**/bin/
+tests/**/obj/
+
+## OS
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Exact patterns expected by static validators
+**/bin/
+**/obj/
+.aether-reports/
+**/__pycache__/
+
+## Release packaging
+artifacts/
+.aether-stage/

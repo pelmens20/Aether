@@ -1,0 +1,24 @@
+AETHER 0.9.0 — STAGE 3.18.10 FILE MANIFEST
+Base: exact user-provided Aether(2).rar source tree (RAR archive SHA-256 876bbe79ea451102e1cab9cdac4c91be67e2a243080de60301dba10eea0e127b).
+Payload: incremental changed/new files only; extract at repository root or apply the companion PATCH.
+Base reconstruction excludes pre-existing obj/ build output and uses a clean source snapshot.
+
+PATH	BYTES	SHA-256
+.gitignore	60	4b85627b6a52180ecece95f4ac8349e06f82ead819015dc99137eef6204713c9
+Aether.csproj	1138	7189d83e1633c303ba26065292fc7c17074b4fc0aa7d623a043cb78c94919e8c
+Desktop/ShellWindow.xaml.cs	60206	ede79817c60dc3c6af11413055e4263dae0f9015d9f111ba13ad4ab2e819f840
+Launcher/AdditionalStoreScanner.cs	36987	6baac650812b3e1fac42a4924b49e1f9f0d0e233565569a550345495e2cc968c
+Launcher/BattleNetScanner.cs	452	913d2e66ed09ada2e12c71764fbb578fd0156dddb332332dc4509b4e5f8ec128
+Launcher/EaAppScanner.cs	646	3b33341a5e52bc83d763ac4bc19a701ec9200bcf1320afe17884a806cbb8f07e
+Launcher/GameLibraryScanner.cs	30876	d56b7872cc587e4fa2ceb047a355151d042fc247333337c7af829cdfdb6e9bb6
+Launcher/UbisoftScanner.cs	455	21922888dd888faa1664837a22d6ac698affb75c5206ba21bbb0aa854052fba2
+.github/workflows/additional-store-guarded-pipeline.yml	1393	1b76889af1a0242d9fe766a740ba00d518dd4dbfdff154ddda03c48113f746c6
+Properties/AssemblyInfo.cs	106	e6a757391ffcfa161f16d650f4cc221aaddeb920d2c590a09c52675194a975b4
+docs/34_STAGE3_18_10_ADDITIONAL_STORE_PIPELINE_RU.md	7366	b01cf5b522e55b7444919e84771d397666f84485a72f4b7772b0bb56c4dc5487
+tests/Aether.ScannerIntegration.Tests/Aether.ScannerIntegration.Tests.csproj	531	c8a99cd5475c3678385e19fb5fa398c1427f0679b6707e368b97a1bc54ab4c9f
+tests/Aether.ScannerIntegration.Tests/Program.cs	25464	8642edf7c9cad6f4a44b49862f453c96e12852b31c831d03daeb1c6a52f7bb7f
+tests/Run-Aether-ScannerIntegrationTests.ps1	797	4d9119106f4c49568e65e15d93ea2f107ee86dfcf57d7d49b1e836c8c13ce554
+tests/Validate-Aether-Stage31810.py	9129	2d8754437da41f545e76b73f2d09644245e4a265f7fc4ec5c5c209e319b0e771
+
+STAGE-3.18.10-MANIFEST.txt is included; its self-hash is omitted.
+Scope: guarded Battle.net / EA / Ubisoft / Rockstar scan integration, async EA scan path, regression harness and Windows CI.

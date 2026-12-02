@@ -1,0 +1,267 @@
+AETHER 0.9.0 — STAGE 3.17: EPIC MANIFEST PATH HARDENING
+Base: Aether 0.9.0 Stage 3.16 (apply all previous cumulative stages first).
+Payload: incremental changed/new files only; extract at repository root.
+
+Implemented:
+- Added component-wise safe file containment: rejects reparse-point root, intermediate directories and final file.
+- Epic manifests directory and .item files must be ordinary non-reparse directories/files.
+- Epic JSON is parsed from the same size-checked FileStream; MaxDepth=32; comments/trailing commas are disallowed.
+- Optional UTF-8 BOM is skipped explicitly; bounded stream parsing remains compatible with UTF-8 BOM manifests.
+- Duplicate top-level JSON property names are rejected case-insensitively.
+- InstallLocation and LaunchExecutable lengths are bounded; absolute executable paths and alternate-data-stream syntax are rejected.
+- Epic stable identity and URI require a complete bounded CatalogNamespace/CatalogItemId/AppName tuple.
+- Multiple executable paths for the same stable Epic identity are rejected as ambiguous.
+- Added fixtures for JSON depth, BOM, duplicate properties, identity ambiguity, symlink executable traversal and symlink manifest rejection.
+
+Changed/new files (payload file hashes; STAGE-MANIFEST.txt self-hash is omitted):
+README.md	24455 bytes	SHA-256 aeea5018aaba590b71c7b85e9ed72054f6b400ea3cd44811c92304db30dc02da
+docs/06_ROADMAP.md	40490 bytes	SHA-256 e015b4d4539cf7620008733768bb2dd1589970b85516e982f49c3700fc1dd4a4
+docs/25_STAGE3_17_EPIC_PATH_HARDENING_RU.md	6490 bytes	SHA-256 f4d54ebb2495f930fd562d405c61f600caf90462e060a7e782597064c7218213
+src/Aether/Launcher/EpicScanner.cs	12742 bytes	SHA-256 71c3e05ab7290d9254fe1ff1b7aa31fdcddbd32ef589e90e183484df582320e6
+src/Aether/Launcher/ScannerPathSafety.cs	6240 bytes	SHA-256 d380e5d68229b41a02abba83d700ba7b8ba18e822b5fdb090731c6d3f88260bc
+tests/Aether.RegressionTests/Program.cs	88751 bytes	SHA-256 2022b85d2fb23a07759d6954417c65f7ae8b1b7e3bb6209341eaecf777032cfa
+tests/Validate-Aether-Static.py	51509 bytes	SHA-256 3f316f52ad8613a557c7b23c87200f5268e8db273b2a6a0e4813ea84f1f5fc9f
+
+Validation performed in the authoring environment:
+- Static validator: 418 PASS / 0 FAIL.
+- XAML: 8 files parsed; event handlers/name scopes checked.
+- C#: 39 files passed lexical/delimiter checks.
+- JSON: 3 files checked.
+- Python validator passed py_compile.
+- XML/XAML/csproj parsing: PASS.
+- git diff --check: PASS.
+- Patch clean application and byte-for-byte comparison are recorded in the accompanying validation report.
+- ZIP integrity and payload-only contents are checked.
+
+Not performed:
+- dotnet restore/build or C# regression executable: .NET SDK/MSBuild are unavailable in this environment.
+- Windows WPF runtime or live Epic Launcher acceptance.
+- Symlink fixtures can be skipped on Windows when link creation is not permitted.
+- Path-component attribute validation is not atomic against a hostile concurrent filesystem replacement; strict anti-race protection requires handle-based Win32 opens with FILE_FLAG_OPEN_REPARSE_POINT.
+
+Installation:
+- Apply over Aether Stage 3.16 only. Close Aether and back up the source tree before updating.
+- Extract ZIP at the repository root (same directory as Aether.sln), preserving relative paths; or use git apply --check followed by git apply.
+- Do not apply to the original incomplete Aether(1).rar or older Stage 3.x baselines.
+
+
+AETHER 0.9.0 — STAGE 3.18.4: VK PLAY HANDLE-BASED SOURCE AND TARGET VALIDATION
+Base: Stage 3.18.3 (includes 3.17, 3.18.1, 3.18.2 and 3.18.3 cumulative changes).
+Payload: incremental changed/new files only.
+
+Implemented:
+- Added absolute attribute-only handle opening for ordinary files, preserving original path components and rejecting traversal/aliases through the existing handle-relative traversal.
+- VK Play GameCenter.ini is read from a bounded 1 MiB guarded stream with BOM detection.
+- GameCenter.exe discovered from LocalAppData or uninstall registry is accepted only after guarded open as a regular .exe.
+- VK Play .lnk shortcuts are pinned with an attribute-only handle lease while WScript.Shell COM reads the shortcut path; shortcut size is bounded to 1 MiB.
+- .exe/.cmd/.bat launch candidates and optional FileVersionInfo reads require a guarded absolute file lease.
+- Added harness checks for absolute attribute-only open, traversal/relative-path rejection, rename pinning and symlink rejection.
+- Extended VK Play fixture regression to assert returned launch targets still exist; existing symlink directory/file coverage remains.
+
+Limitations:
+- VK Play directory/root/shortcut enumeration still uses Directory.Enumerate* APIs; individual shortcut/target files are re-opened through the handle guard before acceptance.
+- WScript.Shell accepts a path rather than a pre-opened handle; the lease is held during the COM read to prevent replacement, but COM handle identity is not directly observable.
+- Process.Start occurs after discovery and is not pinned to the validation handle.
+- Windows build, C# regression execution and live GameCenter acceptance are not performed in the Linux authoring environment.
+
+
+AETHER 0.9.0 — STAGE 3.18.5: HANDLE-BASED DIRECTORY ENUMERATION
+Base: Stage 3.18.4 (includes Stage 3.18.1 handle guard, 3.18.2 Epic, 3.18.3 Steam and 3.18.4 VK Play handle validation).
+Payload: incremental changed/new files only; extract at repository root.
+
+Implemented:
+- Added handle-based absolute directory validation and enumeration APIs.
+- Directory enumeration batches NtQueryDirectoryFile / FileNamesInformation records in a 64-KiB buffer against an already-open directory handle; NextEntryOffset, UTF-16 lengths and record boundaries are validated before parsing.
+- Each returned child name (maximum 255 UTF-16 code units) is opened relative to the same parent handle with FILE_OPEN_REPARSE_POINT before metadata is returned.
+- Reparse points, device objects, unsafe names and entries that disappear/become inaccessible are skipped and counted; FILE_LIST_DIRECTORY is requested only on the directory being enumerated.
+- Enforced bounded entry count (API 1–50,000; VK Play asks for 20,000 combined files/directories) with no partial result on overflow; invalid limits are rejected before opening handles and cancellation is propagated.
+- Replaced VK Play path-based Directory.EnumerateFiles/EnumerateDirectories/Directory.Exists discovery with guarded snapshots.
+- Added tests for root-relative/absolute enumeration, entry metadata, traversal, caps, cancellation and reparse-point root/children.
+
+Changed/new payload files: 10 total (STAGE-MANIFEST.txt self-hash is intentionally omitted from the table).
+
+README.md	27502 bytes	SHA-256 641b3362910a19ba6f85f342e13d54277b3371e72e6b30aeca45ae4b4c32d8a0
+docs/06_ROADMAP.md	50700 bytes	SHA-256 06ff00cfa56be6d86f04169d5f6893c231f6c5f51738fbfbc6564d09853316f6
+docs/30_STAGE3_18_5_HANDLE_DIRECTORY_ENUMERATION_RU.md	8172 bytes	SHA-256 8f008900c38cba641897f91ac7dca1c948141a949e72ff48dcb142a1c282a408
+src/Aether/Launcher/WindowsHandleFileGuard.cs	59956 bytes	SHA-256 75e9b764462bae7d6f26fb140c731c268666c8d62ec74fdcd3e7de22c3b61058
+src/Aether/Launcher/VkPlayScanner.cs	30628 bytes	SHA-256 9ff46d577b93845fa5a1bb415347c7a8cca165bba2d991c139ee998d9fb8e0b6
+tests/Aether.HandleGuard.Tests/Program.cs	22514 bytes	SHA-256 e9483d103c2c3392d12db295182b8e93d4d56a4a9556ad03794772c9801286fa
+tests/Validate-Aether-Stage318.py	7646 bytes	SHA-256 23d9ce7edee9830b097cb1e81fea82dce871d79bc6adb69c5f1ad1a1f2193788
+tests/Validate-Aether-Stage3184.py	5509 bytes	SHA-256 2a280b6b21f2f5290c64c16e7f35d32cdbbf7250a60469d0358a8cd7b15a79aa
+tests/Validate-Aether-Stage3185.py	9728 bytes	SHA-256 3bf54f02c267c2ad54bef8d0b519bf26fb58a8758cdf4c8b38083e44869e1c18
+
+Validation performed in the authoring environment:
+- Focused Stage 3.18.1 handle-guard checks: 32 PASS / 0 FAIL.
+- Focused Stage 3.18.2 Epic checks: 26 PASS / 0 FAIL.
+- Focused Stage 3.18.3 Steam checks: 21 PASS / 0 FAIL.
+- Focused Stage 3.18.4 VK Play checks: 35 PASS / 0 FAIL.
+- Focused Stage 3.18.5 directory enumeration checks: 48 PASS / 0 FAIL (includes C# lexical checks and test-project XML parsing).
+- .NET build, C# execution and Windows runtime acceptance were not performed unless a later Windows CI report explicitly records them.
+
+AETHER 0.9.0 — STAGE 3.18.6: ADDITIONAL-STORE GUARDED I/O FOUNDATION
+Base: Stage 3.18.5.
+
+Implemented:
+- Guarded bounded Battle.net product.db read via native absolute file handle.
+- Guarded root-relative EA installerdata.xml read and streaming XML parser with DTD disabled and independent bounds.
+- Handle-validated install-root and executable lease helpers for Ubisoft/EA/Rockstar candidates; MZ/PE, COFF, section-count and bounded optional-header checks are applied while lease is held.
+- Portable XML tests plus Windows-only file-handle fixtures.
+
+Scope limitation:
+- The exact Stage 3.16 AdditionalStoreScanner.cs is not present in the reconstructed source workspace. Helpers are additive and are not claimed to be wired into the live provider pipeline. Do not overwrite the Stage 3.16 scanner with a Stage 3.15 copy.
+- Windows/.NET build and runtime tests remain pending.
+
+
+AETHER 0.9.0 — STAGE 3.18.6: ADDITIONAL-STORE GUARDED I/O FOUNDATION
+Base: Stage 3.18.5 (cumulative 3.17 + 3.18.1–3.18.5).
+Payload: incremental changed/new files only; extract at repository root.
+
+Implemented:
+- Battle.net product.db bounded guarded-handle reader (32 MiB), chunked read and cancellation; raw bytes remain intended for the existing Stage 3.16 protobuf parser.
+- EA __Installer/installerdata.xml guarded root-relative read and streaming XML parsing with DTD/external entity prohibition and size/character/depth/node/ID bounds.
+- Additional-store install-root validation, guarded PE32/PE32+ executable candidate lease and handle-relative directory snapshot helper.
+- PE validation checks MZ, bounded e_lfanew, PE signature, non-zero machine, 1–96 sections, executable-image COFF characteristic, PE32/PE32+ magic and bounded optional-header/file bounds.
+- Added portable XML parser scenarios and Windows-only Battle.net/EA/PE32/PE32+/lease/traversal fixtures.
+
+Scope limitation:
+- Exact Stage 3.16 AdditionalStoreScanner.cs is absent from the reconstructed workspace. These are additive production helpers; automatic integration into the live Battle.net/EA/Ubisoft/Rockstar provider pipeline is not claimed. Do not replace the Stage 3.16 scanner with a Stage 3.15 copy.
+- Executable lease does not pin a later Process.Start(path); Authenticode/publisher verification is not implemented.
+
+Validation performed:
+- Stage 3.18.6 focused static validator: 37 PASS / 0 FAIL.
+- Earlier focused validators re-run: Stage 3.18.1 32 PASS; 3.18.2 26 PASS; 3.18.3 21 PASS; 3.18.4 35 PASS; 3.18.5 48 PASS.
+- Python validator py_compile: PASS.
+- C# delimiter/lexer checks for 3 changed/new C# files: PASS.
+- Handle-guard test-project XML parse: PASS.
+- git diff --check: PASS.
+- Clean reconstructed Stage 3.18.5 baseline PATCH check/application and payload byte comparison: performed in accompanying validation report.
+- ZIP CRC and exact changed-file payload check: performed in accompanying validation report.
+
+Not performed:
+- .NET restore/build and execution of portable or Windows C# test harness: .NET SDK/MSBuild/compiler unavailable.
+- Windows native handle runtime, WPF, NTFS/SMB, real Battle.net product.db, EA/Ubisoft/Rockstar live acceptance.
+
+Installation:
+- Apply over the exact Stage 3.18.5 cumulative source tree only.
+- Back up the source tree first; do not overwrite user settings under %LOCALAPPDATA%\\Aether.
+- On Windows with .NET 8 SDK run tests/Run-Aether-HandleGuardTests.ps1 and tests/Invoke-AetherDoctor.ps1 -Build -RunRegressionTests.
+
+
+AETHER 0.9.0 — STAGE 3.18.7: EA XML PHYSICAL BYTE LIMIT
+Base: Stage 3.18.6.
+
+Implemented:
+- Added ByteBoundedReadStream to enforce the 4 MiB physical input limit for both seekable and non-seekable EA installer XML streams.
+- Detects one or more extra bytes beyond the configured cap and drains the source through the bounded wrapper before publishing parsed Content IDs.
+- Counts XML nodes and depth across both outer reader iteration and nested Content ID element reads.
+- Added non-seekable UTF-8/UTF-16, physical-byte-overflow, no-partial-result, ownership and mid-stream cancellation fixtures.
+
+Scope limitation:
+- Exact Stage 3.16 AdditionalStoreScanner.cs is unavailable; this strengthens the additive parser/helper and does not claim live provider-pipeline integration.
+- .NET build/C# execution and Windows runtime acceptance were not performed.
+
+See docs/32_STAGE3_18_7_EA_XML_BYTE_LIMIT_RU.md.
+
+
+AETHER 0.9.0 — STAGE 3.18.8: ASYNC EA XML INPUT
+Base: Stage 3.18.7.
+
+Implemented:
+- Added explicit async read overloads to ByteBoundedReadStream.
+- The asynchronous boundary probe detects one byte beyond 4 MiB and forwards cancellation to the source stream.
+- Added TryReadEaInstallerContentIdsAsync over the existing guarded install-root handle open.
+- Added TryParseEaInstallerDataAsync with a bounded 4 MiB staging buffer and shared synchronous XML validation policy.
+- Added async regression fixtures for short reads, exact-limit success, overflow suppression, active-read cancellation, source failure and stream ownership.
+
+Scope limitation:
+- Async parser is not yet wired into AdditionalStoreScanner.cs; exact Stage 3.16 adapter source is still unavailable.
+- Async I/O is cancellable; XML parsing reuses the established synchronous parser over the bounded in-memory copy.
+- .NET build/C# execution and Windows runtime acceptance must be performed on the target environment.
+
+See docs/33_STAGE3_18_8_ASYNC_EA_XML_IO_RU.md.
+
+
+AETHER 0.9.0 — STAGE 3.18.9: ASYNC EA BOUNDARY CANCELLATION + CI
+Base: Stage 3.18.8.
+
+Implemented:
+- Added a portable cancellation fixture that blocks only on the one-byte EOF probe after exactly 4 MiB have been returned.
+- Asserted cancellation propagation and caller stream ownership at the byte-limit boundary.
+- Added a Windows end-to-end fixture for guarded async EA manifest open/read/parse.
+- Added Ubuntu portable and Windows native GitHub Actions jobs using the existing .NET 8 test project.
+
+Scope limitation:
+- No local .NET compilation or C# execution is claimed; run results depend on the newly added CI workflow.
+- Exact Stage 3.16 AdditionalStoreScanner.cs remains unavailable; live provider integration is not claimed.
+
+See docs/34_STAGE3_18_9_ASYNC_EA_BOUNDARY_CI_RU.md.
+
+
+AETHER 0.9.0 — STAGE 3.18.12: FULL PROJECT AUDIT / PLUGIN AND CI HARDENING
+
+Implemented:
+- Repair solution/test graph and Windows CI sequencing for all test projects.
+- Replace stale monolithic static validator entrypoint with cumulative focused validators; preserve historical validator as Legacy.
+- Harden plugin catalog, plugin ID/path validation, bounded manifest and managed dependency loads, duplicate JSON property rejection, deterministic catalog and test data isolation.
+- Enforce per-plugin and total plugin startup budgets; run plugin lifecycle calls off the UI/caller thread so synchronous blocking prologues are time-bounded.
+- Move plugin discovery/initialization to a shared asynchronous startup task after the WPF shell is shown; cancel it on shutdown and reject late plugin registration.
+- Enforce strict UTF-8 manifest decoding (optional UTF-8 BOM only), add idempotent initialization regression coverage and clarify empty/disabled/rejected plugin status.
+- Add comprehensive full-project audit, update plugin contract documentation and root ignore rules.
+
+Not performed: .NET restore/build, C# harness runtime, WPF smoke tests and Windows filesystem/store acceptance. See docs/36_FULL_PROJECT_AUDIT_RU.md and STAGE-3.18.12-MANIFEST.txt.
+
+
+AETHER 0.9.0 — STAGE 3.18.13: ASYNC PLUGIN CATALOGUE AND UI RESPONSIVENESS
+Base: Stage 3.18.12.
+
+Implemented:
+- Added cancellation-aware GetCatalogAsync and SetEnabledAsync worker APIs.
+- Propagated cancellation into guarded directory enumeration and between bounded manifest reads.
+- Updated PluginManagerWindow to async refresh/toggle flows; removed synchronous catalog enumeration and manifest mutation from WPF event handlers.
+- Superseded refresh requests are cancelled and stale results cannot overwrite the latest catalogue; window close cancels outstanding work.
+- Added regression checks for async catalog parity, pre-cancelled catalog requests and async traversal-ID rejection.
+- Added cumulative Stage 3.18.13 validator and Russian documentation.
+
+Not performed:
+- .NET 8 restore/build and C# runtime harness were not executed in the authoring environment.
+- Windows WPF responsiveness, dispatcher, native filesystem and live plugin acceptance require Windows CI/runtime evidence.
+
+See docs/37_STAGE3_18_13_ASYNC_PLUGIN_UI_RU.md.
+
+
+AETHER 0.9.0 — STAGE 3.18.14: ISOLATED PLUGIN WORKER
+Base: Stage 3.18.13.
+
+Implemented:
+- Added optional process-isolated plugin execution, retaining `inProcess` as the legacy manifest default.
+- Added bounded, versioned, authenticated local named-pipe protocol and worker lifecycle handling.
+- Added Windows Job Object kill-on-close plus 1 GiB per-process memory limit.
+- Added explicit non-zero worker exit/shutdown timeout error reporting.
+- Added regression fixture proving the isolated plugin runs under a different process ID and shuts down.
+- Added focused static validator to the cumulative validation entrypoint.
+
+Limitations:
+- Isolated workers run under the same Windows user token; this is fault/resource isolation, not a security sandbox.
+- Worker-mode IPC currently supports lifecycle only; no WPF UI or general plugin RPC is exposed.
+- Existing plugin manifests default to in-process execution for compatibility.
+- .NET build and Windows runtime regression must pass on Windows CI before release acceptance.
+
+See docs/38_STAGE3_18_14_ISOLATED_PLUGIN_WORKER_RU.md.
+
+
+AETHER 0.9.0 — STAGE 3.18.15: ISOLATED WORKER ENVIRONMENT HARDENING
+Base: Stage 3.18.14.
+
+Implemented:
+- Clears the inherited ProcessStartInfo environment before launching isolated plugin workers.
+- Passes only an allowlisted Windows/runtime environment; drops host secrets, arbitrary PATH entries, startup hooks, profiler switches and unrelated AETHER_* variables.
+- Uses a plugin-private .worker-temp directory for working directory, TEMP and TMP.
+- Preserves the explicit regression data-root pair only in AETHER_TEST_MODE=1.
+- Adds a dedicated Windows environment regression harness and runs it in Windows CI.
+- Keeps the historical solution and previous stage manifests stable where possible; Stage 3.18.14 manifest is amended only for the updated worker-host source hash.
+
+Limitations:
+- This is environment hygiene and compatibility hardening, not a sandbox; worker retains the same Windows user token.
+- .NET build and Windows runtime execution must be confirmed by CI.
+
+See docs/39_STAGE3_18_15_WORKER_ENVIRONMENT_RU.md.

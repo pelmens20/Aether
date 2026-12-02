@@ -1,0 +1,60 @@
+<Window x:Class="Aether.Desktop.BackgroundAppRulesWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Фоновые приложения во время игры"
+        Width="760" Height="590" MinWidth="660" MinHeight="500"
+        WindowStartupLocation="CenterOwner" ResizeMode="CanResize"
+        Background="{DynamicResource WindowBg}" Foreground="{DynamicResource TextMain}">
+  <Grid Margin="18">
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto"/>
+      <RowDefinition Height="*"/>
+      <RowDefinition Height="Auto"/>
+    </Grid.RowDefinitions>
+    <StackPanel Grid.Row="0" Margin="0,0,0,12">
+      <TextBlock Text="Выберите, каким приложениям уступать процессорное время во время игры" FontSize="14" FontWeight="SemiBold" TextWrapping="Wrap"/>
+      <TextBlock Text="Меняется только приоритет CPU: процессы не приостанавливаются и не закрываются. Неизвестные приложения остаются без изменений. Снижение приоритета может вызвать задержки интерфейса или воспроизведения у выбранного приложения." FontSize="11" Foreground="{DynamicResource TextMuted}" Margin="0,5,0,0" TextWrapping="Wrap"/>
+    </StackPanel>
+    <Grid Grid.Row="1">
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="1.15*"/>
+        <ColumnDefinition Width="12"/>
+        <ColumnDefinition Width="0.85*"/>
+      </Grid.ColumnDefinitions>
+      <Grid Grid.Column="0">
+        <Grid.RowDefinitions>
+          <RowDefinition Height="Auto"/>
+          <RowDefinition Height="*"/>
+          <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        <DockPanel Grid.Row="0" Margin="0,0,0,8">
+          <TextBlock Text="ЗАПУЩЕННЫЕ ПРИЛОЖЕНИЯ" FontSize="10" FontWeight="SemiBold" Foreground="{DynamicResource TextDim}" VerticalAlignment="Center"/>
+          <Button Content="Обновить" DockPanel.Dock="Right" Style="{StaticResource GhostButton}" Padding="9,4" Click="RefreshProcesses_Click"/>
+        </DockPanel>
+        <ListBox x:Name="AvailableProcessesList" Grid.Row="1" Background="{DynamicResource PanelBg}" Foreground="{DynamicResource TextMain}" BorderBrush="{DynamicResource BorderSubtle}" DisplayMemberPath="DisplayText" SelectionMode="Single"/>
+        <StackPanel Grid.Row="2" Margin="0,8,0,0">
+          <TextBlock Text="ДЕЙСТВИЕ ДЛЯ ВЫБРАННОГО EXE" FontSize="10" FontWeight="SemiBold" Foreground="{DynamicResource TextDim}" Margin="0,0,0,5"/>
+          <ComboBox x:Name="ActionComboBox" SelectedIndex="0" Height="32" Padding="7,4" Background="{DynamicResource PanelBgElevated}" Foreground="{DynamicResource TextMain}" BorderBrush="{DynamicResource BorderSubtle}">
+            <ComboBoxItem Content="Снижать до BelowNormal" Tag="belownormal"/>
+            <ComboBoxItem Content="Не трогать" Tag="keep"/>
+          </ComboBox>
+          <Button Content="Добавить / обновить правило" Style="{StaticResource AccentButton}" Margin="0,8,0,0" Click="AddRule_Click"/>
+        </StackPanel>
+      </Grid>
+      <Grid Grid.Column="2">
+        <Grid.RowDefinitions>
+          <RowDefinition Height="Auto"/>
+          <RowDefinition Height="*"/>
+          <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        <TextBlock Grid.Row="0" Text="МОИ ПРАВИЛА" FontSize="10" FontWeight="SemiBold" Foreground="{DynamicResource TextDim}" Margin="0,0,0,8"/>
+        <ListBox x:Name="RulesList" Grid.Row="1" Background="{DynamicResource PanelBg}" Foreground="{DynamicResource TextMain}" BorderBrush="{DynamicResource BorderSubtle}" DisplayMemberPath="DisplayText" SelectionMode="Single"/>
+        <Button Grid.Row="2" Content="Удалить выбранное правило" Style="{StaticResource GhostButton}" Margin="0,8,0,0" Click="RemoveRule_Click"/>
+      </Grid>
+    </Grid>
+    <DockPanel Grid.Row="2" Margin="0,12,0,0">
+      <TextBlock x:Name="StatusText" Text="Выберите приложение из списка." FontSize="11" Foreground="{DynamicResource TextMuted}" VerticalAlignment="Center" TextWrapping="Wrap"/>
+      <Button Content="Готово" DockPanel.Dock="Right" MinWidth="100" Style="{StaticResource AccentButton}" Margin="12,0,0,0" Click="Close_Click"/>
+    </DockPanel>
+  </Grid>
+</Window>

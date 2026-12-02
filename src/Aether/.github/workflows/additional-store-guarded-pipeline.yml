@@ -1,0 +1,51 @@
+# Historical fixture: GitHub Actions only discovers workflows in the repository-root .github/workflows directory. The active workflow is ../../../../.github/workflows/additional-store-handle-guard.yml. This file is retained for release-history validation only.
+name: Additional Store Guarded Pipeline
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'Launcher/AdditionalStoreScanner.cs'
+      - 'Launcher/AdditionalStoreHandleGuard.cs'
+      - 'Launcher/WindowsHandleFileGuard.cs'
+      - 'Launcher/BattleNetScanner.cs'
+      - 'Launcher/EaAppScanner.cs'
+      - 'Launcher/UbisoftScanner.cs'
+      - 'Launcher/GameLibraryScanner.cs'
+      - 'Launcher/ProcessLaunchService.cs'
+      - 'Integrations/AppLauncher.cs'
+      - 'Integrations/Music/MusicWidgetService.cs'
+      - 'Desktop/ShellWindow.xaml.cs'
+      - 'Properties/AssemblyInfo.cs'
+      - 'tests/**'
+      - 'Aether.csproj'
+      - '.github/workflows/additional-store-guarded-pipeline.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  windows-build-and-regression:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Restore application
+        run: dotnet restore Aether.csproj
+      - name: Build WPF application
+        run: dotnet build Aether.csproj --configuration Release --no-restore
+      - name: Run scanner integration and handle-guard regression harness
+        shell: pwsh
+        run: ./tests/Run-Aether-ScannerIntegrationTests.ps1 -Configuration Release
+      - name: Run Stage 3.18.10 additional-store validation
+        shell: pwsh
+        run: python ./tests/Validate-Aether-Stage31810.py
+      - name: Run Stage 3.18.11 guarded-launch validation
+        shell: pwsh
+        run: python ./tests/Validate-Aether-Stage31811.py

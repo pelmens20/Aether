@@ -1,0 +1,81 @@
+name: Aether Windows CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: aether-windows-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-and-regression:
+    name: .NET 8 WPF build and regression tests
+    runs-on: windows-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up .NET 8 SDK
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+
+      - name: Install static validator dependencies
+        run: python -m pip install --disable-pip-version-check lxml pygments pyyaml
+
+      - name: Run static source validation
+        shell: pwsh
+        run: |
+          python tests/Validate-Aether-Static.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: Restore solution
+        shell: pwsh
+        run: |
+          dotnet restore Aether.sln --verbosity minimal
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: Build application and regression project
+        shell: pwsh
+        run: |
+          dotnet build Aether.sln --configuration Release --no-restore --no-incremental --verbosity minimal
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: Run portable handle-guard regression suite
+        shell: pwsh
+        run: |
+          dotnet run --project tests/Aether.HandleGuard.Tests/Aether.HandleGuard.Tests.csproj --configuration Release --no-build --no-restore
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: Run isolated Windows regression suite
+        shell: pwsh
+        run: |
+          ./tests/Run-Aether-RegressionTests.ps1 -ProjectRoot . -Configuration Release -NoBuild
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: Run scanner and guarded-launch integration suite
+        shell: pwsh
+        run: |
+          ./src/Aether/tests/Run-Aether-ScannerIntegrationTests.ps1 -ProjectRoot ./src/Aether -Configuration Release -NoBuild
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: Upload regression logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: aether-windows-regression-logs
+          path: .aether-reports/*.log
+          if-no-files-found: ignore
+          retention-days: 14

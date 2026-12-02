@@ -1,0 +1,266 @@
+name: Aether Plugin Worker Environment
+
+on:
+  push:
+    paths:
+      - '.github/workflows/plugin-worker-environment.yml'
+      - 'STAGE-3.21-MANIFEST.txt'
+      - 'STAGE-3.21.1-MANIFEST.txt'
+      - 'STAGE-3.21.2-MANIFEST.txt'
+      - 'STAGE-3.22-MANIFEST.txt'
+      - 'STAGE-3.23-MANIFEST.txt'
+      - 'STAGE-3.24-MANIFEST.txt'
+      - 'STAGE-3.24.1-MANIFEST.txt'
+      - 'STAGE-3.25-MANIFEST.txt'
+      - 'src/Aether/Services/ThemeService.cs'
+      - 'src/Aether/Services/GamePerformanceReportService.cs'
+      - 'src/Aether/Desktop/VideoMiniPlayerWindow.xaml.cs'
+      - 'docs/61_STAGE3_24_PERFORMANCE_REPORTS_RU.md'
+      - 'src/Aether/App.xaml'
+      - 'src/Aether/Themes/**'
+      - 'src/Aether/Integrations/Music/MusicPlayerControl.xaml'
+      - 'tests/Validate-Aether-Stage323.py'
+      - 'tests/Validate-Aether-Stage324.py'
+      - 'tests/Validate-Aether-Stage3241.py'
+      - 'tests/Validate-Aether-Stage325.py'
+      - 'tests/Aether.PerformanceReports.Tests/Program.cs'
+      - 'docs/63_STAGE3_25_BASELINE_DELTAS_RU.md'
+      - 'tests/Aether.PerformanceReports.Tests/**'
+      - 'docs/60_STAGE3_23_THEME_PACKS_RU.md'
+      - 'src/Aether/Aether.csproj'
+      - 'src/Aether/Desktop/ShellWindow.xaml'
+      - 'src/Aether/Desktop/ShellWindow.xaml.cs'
+      - 'src/Aether/Desktop/VideoMiniPlayerWindow.xaml'
+      - 'src/Aether/Desktop/VideoMiniPlayerWindow.xaml.cs'
+      - 'src/Aether/System/ResourceGovernorService.cs'
+      - 'docs/59_STAGE3_22_WEBVIEW2_VIDEO_PLAYER_RU.md'
+      - 'tests/Validate-Aether-Stage322.py'
+      - 'docs/57_STAGE3_21_1_BUILD_FIX_RU.md'
+      - 'docs/58_STAGE3_21_2_RECOVERY_FAILSAFE_RU.md'
+      - 'tests/Validate-Aether-Stage3211.py'
+      - 'tests/Validate-Aether-Stage3212.py'
+      - 'src/Aether/App.xaml.cs'
+      - 'src/Aether/Services/StartupRecoveryService.cs'
+      - 'src/Aether/App.xaml.cs'
+      - 'tests/Validate-Aether-Stage321.py'
+      - 'tests/Validate-Aether-Documentation.py'
+      - 'tests/Validate-Aether-Stage31812.py'
+      - 'tests/Validate-Aether-Stage31813.py'
+      - 'tests/Validate-Aether-Stage31814.py'
+      - 'tests/Validate-Aether-Stage31818.py'
+      - 'docs/00_README.md'
+      - 'docs/02_ARCHITECTURE.md'
+      - 'docs/51_USER_GUIDE_RU.md'
+      - 'docs/52_DEVELOPER_GUIDE_RU.md'
+      - 'docs/53_PERFORMANCE_BOOST_RU.md'
+      - 'docs/54_MEDIA_AND_THEMES_RU.md'
+      - 'docs/55_TROUBLESHOOTING_RU.md'
+      - 'docs/56_RELEASE_CHECKLIST_RU.md'
+      - 'docs/10_STARTUP_DIAGNOSTICS.md'
+      - 'docs/11_DATA_RECOVERY.md'
+      - 'STAGE-3.18.*-MANIFEST.txt'
+      - 'src/Aether/Plugins/PluginWorkerHost.cs'
+      - 'src/Aether/Plugins/PluginWorkerRestrictedTokenLauncher.cs'
+      - 'src/Aether/Properties/AssemblyInfo.cs'
+      - 'tests/Aether.PluginWorker.Tests/**'
+      - 'tests/Validate-Aether-Stage31815.py'
+      - 'tests/Validate-Aether-Stage31816.py'
+      - 'tests/Validate-Aether-Stage31817.py'
+      - 'tests/Validate-Aether-Stage31818.py'
+      - 'tests/Validate-Aether-Stage31819.py'
+      - 'tests/Validate-Aether-Stage31822.py'
+      - 'src/Aether/Desktop/ShellWindow.xaml'
+      - 'src/Aether/Desktop/ShellWindow.xaml.cs'
+      - 'src/Aether/Launcher/ProcessLaunchService.cs'
+      - 'src/Aether/Services/GameSessionTracker.cs'
+      - 'src/Aether/System/PerformanceService.cs'
+      - 'src/Aether/System/ResourceGovernorService.cs'
+      - 'tests/Aether.RegressionTests/**'
+      - 'tests/Validate-Aether-Stage31823.py'
+      - 'tests/Validate-Aether-Stage320.py'
+      - 'tests/Validate-Aether-Stage31812.py'
+      - 'tests/Validate-Aether-Stage31813.py'
+      - 'tests/Validate-Aether-Stage31814.py'
+      - 'src/Aether/Core/SettingsService.cs'
+      - 'src/Aether/Desktop/BackgroundAppRulesWindow.xaml'
+      - 'src/Aether/Desktop/BackgroundAppRulesWindow.xaml.cs'
+      - 'docs/48_PRODUCT_SCOPE_PIVOT_RU.md'
+      - 'docs/49_STAGE3_19_1_MINIMAL_SHELL_RU.md'
+      - 'docs/50_STAGE3_20_PER_APP_GOVERNOR_RU.md'
+      - 'STAGE-3.19.*-MANIFEST.txt'
+      - 'STAGE-3.20-MANIFEST.txt'
+      - 'README.md'
+      - 'docs/04_LAUNCHER.md'
+      - 'docs/06_ROADMAP.md'
+      - 'docs/47_STAGE3_18_23_GAME_RESOURCE_GOVERNOR_RU.md'
+      - 'docs/41_STAGE3_18_17_PIPE_PEER_BINDING_RU.md'
+      - 'docs/42_STAGE3_18_18_MANIFEST_CHAIN_RU.md'
+      - 'docs/43_STAGE3_18_19_RESTRICTED_TOKEN_RU.md'
+      - 'tests/Validate-Aether-Static.py'
+      - 'docs/39_STAGE3_18_15_WORKER_ENVIRONMENT_RU.md'
+      - 'docs/40_STAGE3_18_16_STRICT_PLUGIN_IPC_RU.md'
+  pull_request:
+    paths:
+      - '.github/workflows/plugin-worker-environment.yml'
+      - 'STAGE-3.21-MANIFEST.txt'
+      - 'STAGE-3.21.1-MANIFEST.txt'
+      - 'STAGE-3.21.2-MANIFEST.txt'
+      - 'STAGE-3.22-MANIFEST.txt'
+      - 'STAGE-3.23-MANIFEST.txt'
+      - 'STAGE-3.24-MANIFEST.txt'
+      - 'STAGE-3.24.1-MANIFEST.txt'
+      - 'STAGE-3.25-MANIFEST.txt'
+      - 'src/Aether/Services/ThemeService.cs'
+      - 'src/Aether/Services/GamePerformanceReportService.cs'
+      - 'src/Aether/Desktop/VideoMiniPlayerWindow.xaml.cs'
+      - 'docs/61_STAGE3_24_PERFORMANCE_REPORTS_RU.md'
+      - 'src/Aether/App.xaml'
+      - 'src/Aether/Themes/**'
+      - 'src/Aether/Integrations/Music/MusicPlayerControl.xaml'
+      - 'tests/Validate-Aether-Stage323.py'
+      - 'tests/Validate-Aether-Stage324.py'
+      - 'tests/Validate-Aether-Stage3241.py'
+      - 'tests/Validate-Aether-Stage325.py'
+      - 'tests/Aether.PerformanceReports.Tests/Program.cs'
+      - 'docs/63_STAGE3_25_BASELINE_DELTAS_RU.md'
+      - 'tests/Aether.PerformanceReports.Tests/**'
+      - 'docs/60_STAGE3_23_THEME_PACKS_RU.md'
+      - 'src/Aether/Aether.csproj'
+      - 'src/Aether/Desktop/ShellWindow.xaml'
+      - 'src/Aether/Desktop/ShellWindow.xaml.cs'
+      - 'src/Aether/Desktop/VideoMiniPlayerWindow.xaml'
+      - 'src/Aether/Desktop/VideoMiniPlayerWindow.xaml.cs'
+      - 'src/Aether/System/ResourceGovernorService.cs'
+      - 'docs/59_STAGE3_22_WEBVIEW2_VIDEO_PLAYER_RU.md'
+      - 'tests/Validate-Aether-Stage322.py'
+      - 'docs/57_STAGE3_21_1_BUILD_FIX_RU.md'
+      - 'docs/58_STAGE3_21_2_RECOVERY_FAILSAFE_RU.md'
+      - 'tests/Validate-Aether-Stage3211.py'
+      - 'tests/Validate-Aether-Stage3212.py'
+      - 'src/Aether/App.xaml.cs'
+      - 'src/Aether/Services/StartupRecoveryService.cs'
+      - 'src/Aether/App.xaml.cs'
+      - 'tests/Validate-Aether-Stage321.py'
+      - 'tests/Validate-Aether-Documentation.py'
+      - 'tests/Validate-Aether-Stage31812.py'
+      - 'tests/Validate-Aether-Stage31813.py'
+      - 'tests/Validate-Aether-Stage31814.py'
+      - 'tests/Validate-Aether-Stage31818.py'
+      - 'docs/00_README.md'
+      - 'docs/02_ARCHITECTURE.md'
+      - 'docs/51_USER_GUIDE_RU.md'
+      - 'docs/52_DEVELOPER_GUIDE_RU.md'
+      - 'docs/53_PERFORMANCE_BOOST_RU.md'
+      - 'docs/54_MEDIA_AND_THEMES_RU.md'
+      - 'docs/55_TROUBLESHOOTING_RU.md'
+      - 'docs/56_RELEASE_CHECKLIST_RU.md'
+      - 'docs/10_STARTUP_DIAGNOSTICS.md'
+      - 'docs/11_DATA_RECOVERY.md'
+      - 'STAGE-3.18.*-MANIFEST.txt'
+      - 'src/Aether/Plugins/PluginWorkerHost.cs'
+      - 'src/Aether/Plugins/PluginWorkerRestrictedTokenLauncher.cs'
+      - 'src/Aether/Properties/AssemblyInfo.cs'
+      - 'tests/Aether.PluginWorker.Tests/**'
+      - 'tests/Validate-Aether-Stage31815.py'
+      - 'tests/Validate-Aether-Stage31816.py'
+      - 'tests/Validate-Aether-Stage31817.py'
+      - 'tests/Validate-Aether-Stage31818.py'
+      - 'tests/Validate-Aether-Stage31819.py'
+      - 'tests/Validate-Aether-Stage31822.py'
+      - 'src/Aether/Desktop/ShellWindow.xaml'
+      - 'src/Aether/Desktop/ShellWindow.xaml.cs'
+      - 'src/Aether/Launcher/ProcessLaunchService.cs'
+      - 'src/Aether/Services/GameSessionTracker.cs'
+      - 'src/Aether/System/PerformanceService.cs'
+      - 'src/Aether/System/ResourceGovernorService.cs'
+      - 'tests/Aether.RegressionTests/**'
+      - 'tests/Validate-Aether-Stage31823.py'
+      - 'tests/Validate-Aether-Stage320.py'
+      - 'tests/Validate-Aether-Stage31812.py'
+      - 'tests/Validate-Aether-Stage31813.py'
+      - 'tests/Validate-Aether-Stage31814.py'
+      - 'src/Aether/Core/SettingsService.cs'
+      - 'src/Aether/Desktop/BackgroundAppRulesWindow.xaml'
+      - 'src/Aether/Desktop/BackgroundAppRulesWindow.xaml.cs'
+      - 'docs/48_PRODUCT_SCOPE_PIVOT_RU.md'
+      - 'docs/49_STAGE3_19_1_MINIMAL_SHELL_RU.md'
+      - 'docs/50_STAGE3_20_PER_APP_GOVERNOR_RU.md'
+      - 'STAGE-3.19.*-MANIFEST.txt'
+      - 'STAGE-3.20-MANIFEST.txt'
+      - 'README.md'
+      - 'docs/04_LAUNCHER.md'
+      - 'docs/06_ROADMAP.md'
+      - 'docs/47_STAGE3_18_23_GAME_RESOURCE_GOVERNOR_RU.md'
+      - 'docs/41_STAGE3_18_17_PIPE_PEER_BINDING_RU.md'
+      - 'docs/42_STAGE3_18_18_MANIFEST_CHAIN_RU.md'
+      - 'docs/43_STAGE3_18_19_RESTRICTED_TOKEN_RU.md'
+      - 'tests/Validate-Aether-Static.py'
+      - 'docs/39_STAGE3_18_15_WORKER_ENVIRONMENT_RU.md'
+      - 'docs/40_STAGE3_18_16_STRICT_PLUGIN_IPC_RU.md'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  plugin-worker-environment:
+    name: Worker environment allowlist and Windows regression
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up .NET 8 SDK
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+      - name: Install static validator dependency
+        run: python -m pip install --disable-pip-version-check pygments
+      - name: Run Stage 3.18.20 Job process containment validator
+        run: python tests/Validate-Aether-Stage31820.py
+      - name: Run Stage 3.18.21 build regression validator
+        run: python tests/Validate-Aether-Stage31821.py
+      - name: Run Stage 3.18.22 active process limit validator
+        run: python tests/Validate-Aether-Stage31822.py
+      - name: Run Stage 3.18.23 game resource governor validator
+        run: python tests/Validate-Aether-Stage31823.py
+      - name: Run Stage 3.20 per-app background governor validator
+        run: python tests/Validate-Aether-Stage320.py
+      - name: Run Stage 3.21 startup recovery validator
+        run: python tests/Validate-Aether-Stage321.py
+      - name: Run Stage 3.21.1 explicit System.IO compile regression validator
+        run: python tests/Validate-Aether-Stage3211.py
+      - name: Run Stage 3.21.2 recovery fail-safe validator
+        run: python tests/Validate-Aether-Stage3212.py
+      - name: Run Stage 3.22 WebView2 player validator
+        run: python tests/Validate-Aether-Stage322.py
+      - name: Run Stage 3.23 visual theme pack validator
+        run: python tests/Validate-Aether-Stage323.py
+      - name: Run Stage 3.24 performance report validator
+        run: python tests/Validate-Aether-Stage324.py
+      - name: Run Stage 3.24.1 explicit System.IO import validator
+        run: python tests/Validate-Aether-Stage3241.py
+      - name: Run Stage 3.25 baseline delta validator
+        run: python tests/Validate-Aether-Stage325.py
+      - name: Run documentation integrity validator
+        run: python tests/Validate-Aether-Documentation.py
+      - name: Build Aether WPF application (Release)
+        run: dotnet build src/Aether/Aether.csproj --configuration Release
+      - name: Run portable performance report service tests
+        run: dotnet run --project tests/Aether.PerformanceReports.Tests/Aether.PerformanceReports.Tests.csproj --configuration Release
+      - name: Run cumulative static validation
+        run: python tests/Validate-Aether-Static.py
+      - name: Run Stage 3.18.16 IPC validator
+        run: python tests/Validate-Aether-Stage31816.py
+      - name: Run Stage 3.18.17 pipe peer identity validator
+        run: python tests/Validate-Aether-Stage31817.py
+      - name: Run Stage 3.18.18 manifest chain validator
+        run: python tests/Validate-Aether-Stage31818.py
+      - name: Run Stage 3.18.19 restricted-token validator
+        run: python tests/Validate-Aether-Stage31819.py
+      - name: Run Windows worker environment tests
+        run: dotnet run --project tests/Aether.PluginWorker.Tests/Aether.PluginWorker.Tests.csproj --configuration Release

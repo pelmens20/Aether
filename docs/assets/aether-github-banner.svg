@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="420" viewBox="0 0 1200 420" role="img" aria-labelledby="title desc">
+  <title id="title">Aether — command center for your games</title>
+  <desc id="desc">Dark graphite banner with three visual identities: imperial gold, crimson red and tactical blue.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#090B10"/><stop offset="1" stop-color="#151923"/></linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#F1D69A"/><stop offset="1" stop-color="#9C6D32"/></linearGradient>
+    <linearGradient id="red" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#FF7896"/><stop offset="1" stop-color="#D90E48"/></linearGradient>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#C7F0FF"/><stop offset="1" stop-color="#4D8EA9"/></linearGradient>
+    <radialGradient id="glow"><stop stop-color="#52708F" stop-opacity=".22"/><stop offset="1" stop-color="#52708F" stop-opacity="0"/></radialGradient>
+    <pattern id="grid" width="36" height="36" patternUnits="userSpaceOnUse"><path d="M36 0H0V36" fill="none" stroke="#A8B9CF" stroke-opacity=".055" stroke-width="1"/></pattern>
+  </defs>
+  <rect width="1200" height="420" rx="26" fill="url(#bg)"/>
+  <rect width="1200" height="420" rx="26" fill="url(#grid)"/>
+  <ellipse cx="900" cy="40" rx="480" ry="260" fill="url(#glow)"/>
+  <path d="M48 54H1152" stroke="#FFFFFF" stroke-opacity=".12"/>
+  <text x="64" y="150" fill="#F2F5FA" font-family="Segoe UI,Arial,sans-serif" font-size="68" font-weight="800" letter-spacing="7">AETHER</text>
+  <text x="68" y="192" fill="#AAB5C5" font-family="Segoe UI,Arial,sans-serif" font-size="18" letter-spacing="3">YOUR GAME LIBRARY. YOUR COMMAND CENTER.</text>
+  <g transform="translate(64 252)"><rect width="330" height="112" rx="12" fill="#211C14" stroke="#A98249" stroke-opacity=".75"/><path d="M20 0V112" stroke="url(#gold)" stroke-width="4"/><g transform="translate(42 28)" fill="none" stroke="url(#gold)" stroke-width="4" stroke-linecap="square"><path d="M18 0V56 M0 18H36 M8 8H28V28H8Z"/><path d="M18 8V48 M8 18H28" stroke-width="2"/></g><text x="92" y="44" fill="#F1E5CF" font-family="Georgia,serif" font-size="22" font-weight="bold">IMPERIUM</text><text x="92" y="72" fill="#BBAE96" font-family="Segoe UI,Arial,sans-serif" font-size="12" letter-spacing="2">FOR THE EMPEROR</text></g>
+  <g transform="translate(435 252)"><rect width="330" height="112" rx="12" fill="#25111B" stroke="#F03B6A" stroke-opacity=".8"/><path d="M20 0V112" stroke="url(#red)" stroke-width="4"/><g transform="translate(0 0)" fill="none" stroke="url(#red)" stroke-width="4" stroke-linejoin="round"><path d="M60 17L87 56L60 95L33 56Z"/><path d="M47 68L73 42" stroke-width="3"/><circle cx="60" cy="56" r="5" fill="url(#red)" stroke="none"/></g><text x="92" y="44" fill="#FFE8EF" font-family="Bahnschrift,Arial,sans-serif" font-size="22" font-weight="bold">CRIMSON</text><text x="92" y="72" fill="#D5A9B7" font-family="Segoe UI,Arial,sans-serif" font-size="12" letter-spacing="2">REDLINE OVERDRIVE</text></g>
+  <g transform="translate(806 252)"><rect width="330" height="112" rx="12" fill="#121D26" stroke="#5D91A9" stroke-opacity=".8"/><path d="M20 0V112" stroke="url(#blue)" stroke-width="4"/><g transform="translate(0 0)" fill="none" stroke="url(#blue)" stroke-width="3"><circle cx="60" cy="56" r="23"/><circle cx="60" cy="56" r="5" fill="url(#blue)" stroke="none"/><path d="M60 17V39 M60 73V95 M21 56H43 M77 56H99"/></g><text x="92" y="44" fill="#E6F5FA" font-family="Bahnschrift,Arial,sans-serif" font-size="22" font-weight="bold">TACTICAL</text><text x="92" y="72" fill="#A6C4D2" font-family="Segoe UI,Arial,sans-serif" font-size="12" letter-spacing="2">WARFACE COMMAND</text></g>
+  <text x="1138" y="396" text-anchor="end" fill="#778397" font-family="Segoe UI,Arial,sans-serif" font-size="11" letter-spacing="2">WINDOWS 10 / 11 · .NET 8 · WPF</text>
+</svg>

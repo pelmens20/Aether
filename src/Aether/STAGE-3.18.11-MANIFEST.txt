@@ -1,0 +1,20 @@
+AETHER 0.9.0 — STAGE 3.18.11 FILE MANIFEST
+Base: Stage 3.18.10 source tree, local base commit 6d7397097df138562ae3fe22a0ecff2592e14858.
+Source archive: Aether(2).rar; SHA-256 876bbe79ea451102e1cab9cdac4c91be67e2a243080de60301dba10eea0e127b.
+Payload: incremental changed/new files only; extract at repository root or apply the companion PATCH.
+
+Changed/new files:
+.github/workflows/additional-store-guarded-pipeline.yml	1670 bytes	SHA-256 b178c78bba744a021ef6ac56d0767a0b5b3fb0ff023d2ce8a7be71243f13c9e3
+.gitignore	83 bytes	SHA-256 d48d0c635b4c82e7628c1967ba086757728ca5fec177dbf3f9163a3451435318
+Desktop/ShellWindow.xaml.cs	61528 bytes	SHA-256 75f15e00e0648c4c7ca6472421b58abf6a1a1fc7fbb68dbb63b021dea5d8a657
+Integrations/AppLauncher.cs	6507 bytes	SHA-256 e80814893d26562acb65153261baf22087fe88b7aa8e12c80a52560e1412d702
+Integrations/Music/MusicWidgetService.cs	3742 bytes	SHA-256 a5f7bf9725889fa5c2ecf8ec0710ae5cab175e8106f8c370490c3892f269e1b9
+Launcher/ProcessLaunchService.cs	10943 bytes	SHA-256 c81eea656dd8339f46f2585cbbee6f087817015beba5a58341512fe9f8451107
+tests/Aether.ScannerIntegration.Tests/Program.cs	32788 bytes	SHA-256 83ec62c38d79790c89907302366ba458e886ed3540164e5881ac1c2aa7ec7e21
+tests/Validate-Aether-Stage31811.py	8024 bytes	SHA-256 9a83a905f558a79a2f02ce69e1215dfb9e08a64ed54bca2b19c09ed2c0db3faa
+docs/35_STAGE3_18_11_GUARDED_PROCESS_LAUNCH_RU.md	6766 bytes	SHA-256 0a65dc41d0dbdb886b112e8ff6b10d94975f66f4cc9525621ed1b020776628f8
+STAGE-3.18.11-MANIFEST.txt	self-reference; SHA-256 intentionally omitted.
+
+Scope: guarded direct EXE startup under native file/ancestor lease; WPF game launch preserves shell/UAC mode; AppLauncher and music helper retain direct process mode.
+Limitations: Authenticode/publisher verification is not implemented. URI handlers and non-EXE shell associations are outside the executable lease guarantee.
+Build and Windows runtime tests must be run on Windows with .NET 8 SDK; static checks do not replace them.

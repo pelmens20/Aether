@@ -1,0 +1,69 @@
+<UserControl x:Class="Aether.Integrations.Music.MusicPlayerControl"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             MinHeight="120">
+  <Border Background="{DynamicResource ThemeCardSurfaceBrush}"
+          BorderBrush="{DynamicResource ThemePanelBorderBrush}"
+          BorderThickness="{DynamicResource ThemePanelBorderThickness}"
+          CornerRadius="{DynamicResource CardCornerRadius}"
+          Padding="{DynamicResource CardPadding}" Effect="{DynamicResource ThemePanelShadow}">
+    <Grid>
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="72"/>
+        <ColumnDefinition Width="*"/>
+      </Grid.ColumnDefinitions>
+      <Grid.RowDefinitions>
+        <RowDefinition Height="*"/>
+        <RowDefinition Height="Auto"/>
+      </Grid.RowDefinitions>
+
+      <!-- Cover -->
+      <Border Grid.RowSpan="2" Width="64" Height="64" CornerRadius="{DynamicResource PosterCornerRadius}"
+              Background="{DynamicResource PanelBg}" ClipToBounds="True" VerticalAlignment="Top">
+        <Grid>
+          <TextBlock Text="♪" FontSize="28" Foreground="{DynamicResource TextDim}"
+                     HorizontalAlignment="Center" VerticalAlignment="Center"/>
+          <Image x:Name="CoverImage" Stretch="UniformToFill"/>
+        </Grid>
+      </Border>
+
+      <!-- Meta + controls -->
+      <StackPanel Grid.Column="1" Margin="12,0,0,0" VerticalAlignment="Center">
+        <TextBlock x:Name="TitleText" Text="Нет воспроизведения" FontSize="14" FontWeight="SemiBold"
+                   Foreground="{DynamicResource TextMain}" TextTrimming="CharacterEllipsis"/>
+        <TextBlock x:Name="ArtistText" Text="Откройте Яндекс Музыку" FontSize="12"
+                   Foreground="{DynamicResource TextMuted}" Margin="0,3,0,0" TextTrimming="CharacterEllipsis"/>
+        <TextBlock x:Name="StatusText" Text="Ожидание сеанса" FontSize="10"
+                   Foreground="{DynamicResource TextDim}" Margin="0,4,0,0"/>
+      </StackPanel>
+
+      <Grid Grid.Row="1" Grid.Column="1" Margin="12,8,0,0">
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="*"/>
+          <ColumnDefinition Width="Auto"/>
+          <ColumnDefinition Width="Auto"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- Progress -->
+        <Grid Height="4" VerticalAlignment="Center" Margin="0,0,10,0">
+          <Border Background="{DynamicResource ProgressTrack}" CornerRadius="2"/>
+          <Border x:Name="ProgressFill" Background="{DynamicResource Accent}" CornerRadius="2"
+                  HorizontalAlignment="Left" Width="0"/>
+        </Grid>
+
+        <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+          <Button Content="⏮" Width="32" Height="28" Padding="0" Margin="2,0"
+                  Style="{StaticResource GhostButton}" Click="Prev_Click"/>
+          <Button x:Name="PlayBtn" Content="▶" Width="36" Height="30" Padding="0" Margin="3,0"
+                  Style="{StaticResource AccentButton}" Click="Play_Click"/>
+          <Button Content="⏭" Width="32" Height="28" Padding="0" Margin="2,0"
+                  Style="{StaticResource GhostButton}" Click="Next_Click"/>
+        </StackPanel>
+
+        <TextBlock Grid.Column="2" x:Name="TimeText" Text="0:00 / --:--"
+                   Foreground="{DynamicResource TextDim}" FontSize="10"
+                   VerticalAlignment="Center" Margin="10,0,0,0"/>
+      </Grid>
+    </Grid>
+  </Border>
+</UserControl>

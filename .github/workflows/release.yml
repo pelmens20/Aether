@@ -1,0 +1,84 @@
+name: Aether Release
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: aether-release-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  build-release:
+    name: Build and package Windows x64
+    runs-on: windows-latest
+    timeout-minutes: 45
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up .NET 8 SDK
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install validator dependencies
+        run: python -m pip install --disable-pip-version-check pygments pyyaml lxml
+      - name: Run source and theme validators
+        shell: pwsh
+        run: |
+          python tests/Validate-Aether-Static.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Parse PowerShell install and uninstall scripts
+        shell: pwsh
+        run: |
+          foreach ($scriptPath in @('Install-Aether.ps1', 'Uninstall-Aether.ps1')) {
+            $tokens = $null
+            $errors = $null
+            [System.Management.Automation.Language.Parser]::ParseFile((Resolve-Path $scriptPath), [ref]$tokens, [ref]$errors) | Out-Null
+            if ($errors.Count -gt 0) {
+              $errors | ForEach-Object { Write-Error $_.Message }
+              exit 1
+            }
+          }
+      - name: Restore
+        run: dotnet restore Aether.sln --verbosity minimal
+      - name: Build and test solution
+        shell: pwsh
+        run: |
+          dotnet build Aether.sln --configuration Release --no-restore --verbosity minimal
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          dotnet run --project tests/Aether.HandleGuard.Tests/Aether.HandleGuard.Tests.csproj --configuration Release --no-build --no-restore
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          ./tests/Run-Aether-RegressionTests.ps1 -ProjectRoot . -Configuration Release -NoBuild
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          ./src/Aether/tests/Run-Aether-ScannerIntegrationTests.ps1 -ProjectRoot ./src/Aether -Configuration Release -NoBuild
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Publish self-contained Windows x64
+        run: dotnet publish src/Aether/Aether.csproj --configuration Release --runtime win-x64 --self-contained true -p:PublishSingleFile=false -p:DebugType=None -p:DebugSymbols=false --output artifacts/publish/Aether
+      - name: Add install and uninstall scripts
+        shell: pwsh
+        run: |
+          Copy-Item Install-Aether.ps1 artifacts/publish/Aether/Install-Aether.ps1
+          Copy-Item Uninstall-Aether.ps1 artifacts/publish/Aether/Uninstall-Aether.ps1
+          Copy-Item docs/69_INSTALLATION_AND_RELEASE_RU.md artifacts/publish/Aether/INSTALLATION.md
+      - name: Create release archive
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Path artifacts -Force | Out-Null
+          Compress-Archive -Path artifacts/publish/Aether/* -DestinationPath artifacts/Aether-win-x64.zip -CompressionLevel Optimal
+      - name: Upload workflow artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Aether-win-x64
+          path: artifacts/Aether-win-x64.zip
+          if-no-files-found: error
+          retention-days: 30
+      - name: Publish GitHub Release
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          generate_release_notes: true
+          files: artifacts/Aether-win-x64.zip
