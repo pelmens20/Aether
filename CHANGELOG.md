@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.0.2-fix1 — 2026-12-15
+
+### Исправления
+- Исправлен сбой `dotnet publish` (exit code 1): в `VideoPlayerStateService.cs` добавлен `using System.IO;`.
+- `Start-Aether.ps1`: restore перед publish, понятные ошибки и хвост `launcher.log` в MessageBox.
+- `app.manifest`: версия сборки выровнена с 1.0.2.
+- `Aether.csproj`: явный `CopyToPublishDirectory` для Assets/Themes.
+
+### Документация
+- Добавлен `BUILD.md` с инструкциями по сборке и типичным ошибкам publish.
+
+
 ## Stage 3.28 — окно, системные контролы и Video Command
 
 - Убрано автоматическое сворачивание главного окна при запуске игры; миграция старого `MinimizeOnGameLaunch` отключает прежнее поведение.
